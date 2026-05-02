@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Modificar Oferta de Trabajo</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Modificar Oferta de Trabajo</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${ofertaTrabajo}">
+                <div th:replace="~{fragmentos/formulario-oferta-trabajo(textoBoton = 'Modificar', deshabilitarClave = true, foco = 'rut')}" />
+            </th:block>
+            <a th:href="@{/ofertastrabajo}" class="boton-volver">Volver al listado de ofertas de trabajo</a>
+        </div>
+    </body>
+</html>

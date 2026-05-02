@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Detalle de Oferta de Trabajo</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Detalle de Oferta de Trabajo</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${ofertaTrabajo}">
+                <h2 th:text="${ofertaTrabajo.titulo}"></h2>
+
+                <ul>
+                    <li><strong>Numero</strong>: <span th:text="${ofertaTrabajo.id}"></span></li>
+                    <li><strong>Empresa</strong>: <span th:text="${ofertaTrabajo.cliente.nombre}"></span></li>
+                    <li><strong>Descripción</strong>: <span th:text="${ofertaTrabajo.descripcion}"></span></li>
+                    <li><strong>Area</strong>: <span th:text="${ofertaTrabajo.area.nombre}"></span></li>
+                    <li><strong>Puestos vacantes</strong>: <span th:text="${ofertaTrabajo.puestosVacantes}"></span></li>
+                    <li><strong>Fecha de publicación</strong>: <span th:text="${#temporals.format(ofertaTrabajo.fechaPublicacion, 'dd/MM/yyyy HH:mm')}"></span></li>
+                    <li><strong>Fecha de cierre</strong>: <span th:text="${#temporals.format(ofertaTrabajo.fechaCierre, 'dd/MM/yyyy HH:mm')}"></span></li>
+                    <br>
+                    <li th:if="${postulado}"><strong>Fecha de postulación</strong>: <span th:text="${#temporals.format(postulacion.fechaPostulacion, 'dd/MM/yyyy HH:mm')}"></span></li>
+                </ul>
+                
+                <a th:if="${!postulado}" th:href="@{/postulaciones/confirmarpostulacion(idOferta=${ofertaTrabajo.id})}" title="Postularme" class="boton-accion">Postularme</a>
+                <a th:if="${postulado}" th:href="@{/postulaciones/cancelarpostulacion(idOferta=${ofertaTrabajo.id})}" title="Cancelar Postulación" class="boton-accion">Cancelar Postulación</a>
+            </th:block>
+            <br>
+            <a th:href="@{/postulaciones}" class="boton-volver">Volver al listado de ofertas de trabajo</a>
+        </div>
+    </body>
+</html>

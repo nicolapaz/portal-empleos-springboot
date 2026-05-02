@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+
+<head>
+    <title>BIOS Work - Areas</title>
+</head>
+
+<body th:remove="tag">
+    <div class="texto-centro">
+        <h1>Áreas</h1>
+
+        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+        <form id="formularioBusqueda">
+            <div>
+                <input type="search" name="criterio" th:value="${param.criterio}" id="criterio" placeholder="código o nombre"> <input type="submit" value="Buscar" class="boton-accion">
+            </div>
+        </form>
+
+        <p><a th:href="@{/areas/agregar}" title="Agregar nueva Área" class="boton-volver">+ Agregar área</a></p>
+
+        
+        <table class="listado">
+            <tr>
+                <th>CÓDIGO</th>
+                <th>NOMBRE</th>
+            </tr>
+            <tr th:each="a : ${areas}">
+                <td th:text="${a.codigo}" class="texto-centro"></td>
+                <td th:text="${a.nombre}" class="texto-centro"></td>
+                <td>
+                    <a th:href="@{/areas/{codigo}(codigo=${a.codigo})}" title="Ver Detalle"><i class="icono icono-ver"></i></a>&nbsp;&nbsp;
+                    <a th:href="@{/areas/modificar(codigo=${a.codigo})}" title="Modificar"><i class="icono icono-modificar"></i></a>&nbsp;&nbsp;
+                    <a th:href="@{/areas/eliminar(codigo=${a.codigo})}" title="Eliminar" class="boton-eliminar" th:data-codigo="${a.codigo}" th:data-nombre="${a.nombre}"><i class="icono icono-eliminar"></i></a>
+                </td>
+            </tr>
+        </table>
+
+        <p>Cantidad de areas: <span th:text="${areas.size()}"></span></p>
+
+        <dialog id="dialogoEliminar" class="texto-centro">
+            <p>¿Confirma que desea eliminar el área con código <strong id="etiquetaCodigoEliminar"></strong><br />(<span id="etiquetaNombreEliminar"></span>)?</p>
+
+            <form th:action="@{/areas/eliminar}" method="post">
+                <input type="hidden" name="codigo" id="campoCodigoEliminar" />
+
+                <div>
+                    <input type="button" value="Cancelar" id="botonCancelarEliminar" />&nbsp;&nbsp;&nbsp;<input
+                        type="submit" value="Eliminar" />
+                </div>
+            </form>
+        </dialog>
+
+        <script>
+            document.getElementById('formularioBusqueda').addEventListener('search', function () {
+                if (!document.getElementById('criterio').value) {
+                    window.location = '/areas';
+                }
+            });
+
+            Array.from(document.getElementsByClassName('boton-eliminar')).forEach(element => {
+                element.addEventListener('click', function (event) {
+                    event.preventDefault();
+
+                    document.getElementById('etiquetaCodigoEliminar').innerHTML = element.dataset.codigo;
+                    document.getElementById('etiquetaNombreEliminar').innerHTML = element.dataset.nombre;
+                    document.getElementById('campoCodigoEliminar').value = element.dataset.codigo;
+                    document.getElementById('dialogoEliminar').showModal();
+                });
+            });
+
+            document.getElementById('botonCancelarEliminar').addEventListener('click', function () {
+                document.getElementById('dialogoEliminar').close();
+            });
+
+            document.getElementById('criterio').focus();
+            document.getElementById('criterio').select();
+        </script>
+    </div>
+</body>
+
+</html>

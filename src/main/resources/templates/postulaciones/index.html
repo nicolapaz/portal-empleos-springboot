@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Ofertas de Trabajo</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Ofertas de Trabajo vigentes</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <form id="formularioBusqueda" class="en-linea">
+                <div>
+                    <input type="hidden" name="filtroArea" value="0" />
+                    <input type="hidden" name="filtroPostulado" value="0" />
+                    <input type="search" name="criterio" th:value="${param.criterio}" id="criterio" placeholder="número, titulo, descripcion, etc"> <input type="submit" value="Buscar" class="boton-accion">
+                </div>
+            </form>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <form id="formularioOpcionesListado" class="en-linea">
+                <div>
+                    <input type="hidden" name="criterio" th:value="${param.criterio}">
+                    <select name="filtroArea" id="filtroArea">
+                        <option value="0" th:selected="${param.filtroArea} eq null or ${param.filtroArea[0]} eq 0">Todas las áreas</option>
+                        <option th:each="a : ${areas}" th:value="${a.codigo}" th:text="${a.nombre}" th:selected="${param.filtroArea} ne null and ${param.filtroArea[0]} eq ${a.codigo}"></option>
+                    </select>
+                    <select name="filtroPostulado" id="filtroPostulado">
+                        <option value="0" th:selected="${param.filtroPostulado} eq null or ${param.filtroPostulado[0]} eq 0">Todas</option>
+                        <option value="1" th:selected="${param.filtroPostulado} ne null and ${param.filtroPostulado[0]} eq 1">Mis postulaciones</option>
+                        <option value="2" th:selected="${param.filtroPostulado} ne null and ${param.filtroPostulado[0]} eq 2">Sin postularme</option>
+                    </select>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <select name="orden" id="orden">
+                        <option value="id" th:selected="${param.orden} ne null and ${param.orden[0]} eq 'id'">Ordenar x Número &uarr;</option>
+                        <option value="id,desc" th:selected="${param.orden} eq null or ${param.orden[0]} eq 'id,desc'">Ordenar x Número &darr;</option>
+                        <option value="titulo" th:selected="${param.orden} ne null and ${param.orden[0]} eq 'titulo'">Ordenar x Título &uarr;</option>
+                        <option value="titulo,desc" th:selected="${param.orden} ne null and ${param.orden[0]} eq 'titulo,desc'">Ordenar x Título &darr;</option>
+                    </select>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <select name="tamanioPagina" id="tamanioPagina">
+                        <option value="5" th:selected="${param.tamanioPagina} ne null and ${param.tamanioPagina[0]} eq 5">5 x página</option>
+                        <option value="20" th:selected="${param.tamanioPagina} eq null or ${param.tamanioPagina[0]} eq 20">20 x página</option>
+                    </select>
+                </div>
+            </form>
+
+            <table class="listado">
+                <tr>
+                    <th>Número</th><th>Título</th><th>Fecha de cierre</th><th>Área</th><th></th>
+                </tr>
+                <tr th:each="o : ${ofertas}">
+                    <td th:text="${o.id}" class="texto-centro"></td>
+                    <td th:text="${o.titulo}" class="texto-centro"></td>
+                    <td th:text="${#temporals.format(o.fechaCierre, 'dd/MM/yyyy HH:mm')}" class="texto-centro"></td>
+                    <td th:text="${o.area.nombre}" class="texto-centro"></td>
+                    <td>
+                        <a th:href="@{/postulaciones/{idOferta}(idOferta=${o.id})}" title="Ver más info"><i class="icono icono-info"></i></a>&nbsp;&nbsp;
+                        <a th:if="${!idsOfertasPostuladas.contains(o.id)}" th:href="@{/postulaciones/confirmarpostulacion(idOferta=${o.id})}" title="Postularme" class="boton-postulacion" th:data-numero="${o.id}" th:data-titulo="${o.titulo}"><i class="icono icono-postularme"></i></a>
+                        <a th:if="${idsOfertasPostuladas.contains(o.id)}" th:href="@{/postulaciones/cancelarpostulacion(idOferta=${o.id})}" title="Cancelar Postulación" class="boton-cancelar" th:data-numero="${o.id}" th:data-titulo="${o.titulo}"><i class="icono icono-cancelar"></i></a>
+                </tr>
+            </table>
+
+            <p th:unless="${ofertas.empty}">Cantidad de ofertas: <span th:text="${ofertas.numberOfElements}"></span> de <span th:text="${ofertas.totalElements}"></span></p>
+
+            <p class="pagination-container">
+                <a th:unless="${ofertas.first}" th:href="@{/postulaciones(criterio = ${param.criterio}, filtroArea = ${param.filtroArea} ?: 0, filtroPostulado = ${param.filtroPostulado} ?: 0, orden = ${param.orden} ?: 'id,desc', pagina = ${ofertas.number} - 1, tamanioPagina = ${param.tamanioPagina} ?: '20')}">&lsaquo; anterior</a>
+                <span th:unless="${ofertas.first} or ${ofertas.last}"> | </span>
+                <a th:unless="${ofertas.last}" th:href="@{/postulaciones(criterio = ${param.criterio}, filtroArea = ${param.filtroArea} ?: 0, filtroPostulado = ${param.filtroPostulado} ?: 0, orden = ${param.orden} ?: 'id,desc', pagina = ${ofertas.number} + 1, tamanioPagina = ${param.tamanioPagina} ?: '20')}">siguiente &rsaquo;</a>
+            </p>
+
+            <dialog id="dialogoConfirmarPostulacion" class="texto-centro">
+                <p>¿Confirmas que deseas postularte a la oferta de trabajo con número <strong id="etiquetaNumeroPostulacion"></strong>?</p>
+
+                <p><span id="etiquetaTituloPostulacion"></span></p>
+
+                <form th:action="@{/postulaciones/confirmarpostulacion}" method="post">
+                    <input type="hidden" name="idOferta" id="campoNumeroPostulacion"/>
+
+                    <div>
+                        <input type="button" value="Cerrar" id="botonCancelarConfirmacion" />&nbsp;&nbsp;&nbsp;<input type="submit" value="Confirmar" />
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="dialogoCancelarPostulacion" class="texto-centro">
+                <p>¿Confirmas que deseas cancelar tu postulación a la oferta de trabajo con número <strong id="etiquetaNumeroCancelacion"></strong>?</p>
+                
+                <p><span id="etiquetaTituloCancelacion"></span></p>
+                
+                <form th:action="@{/postulaciones/cancelarpostulacion}" method="post">
+                    <input type="hidden" name="idOferta" id="campoNumeroCancelacion" />
+
+                    <div>
+                        <input type="button" value="Cerrar" id="botonCancelarCancelacion" />&nbsp;&nbsp;&nbsp;<input type="submit" value="Cancelar" />
+                    </div>
+                </form>
+            </dialog>
+
+            <script>
+                document.getElementById('formularioBusqueda').addEventListener('submit', (ev) => {
+                    if (!document.getElementById('criterio').value) {
+                        ev.preventDefault();
+                        window.location = '/postulaciones';
+
+                        return false;
+                    }
+                });
+
+                document.getElementById('formularioBusqueda').addEventListener('search', function() {
+                    if (!document.getElementById('criterio').value) {
+                        window.location = '/postulaciones';
+                    }
+                });
+
+                document.getElementById('filtroArea').addEventListener('change', function() {
+                    document.getElementById('formularioOpcionesListado').submit();
+                });
+
+                document.getElementById('filtroPostulado').addEventListener('change', function() {
+                    document.getElementById('formularioOpcionesListado').submit();
+                });
+
+                document.getElementById('orden').addEventListener('change', function() {
+                    document.getElementById('formularioOpcionesListado').submit();
+                });
+
+                document.getElementById('tamanioPagina').addEventListener('change', function() {
+                    document.getElementById('formularioOpcionesListado').submit();
+                });
+
+                Array.from(document.getElementsByClassName('boton-postulacion')).forEach(element => {
+                    element.addEventListener('click', function(event) {
+                        event.preventDefault();
+
+                        document.getElementById('etiquetaNumeroPostulacion').innerHTML = element.dataset.numero;
+                        document.getElementById('etiquetaTituloPostulacion').innerHTML = element.dataset.titulo;
+                        document.getElementById('campoNumeroPostulacion').value = element.dataset.numero;
+                        document.getElementById('dialogoConfirmarPostulacion').showModal();
+                    });
+                });
+
+                document.getElementById('botonCancelarConfirmacion').addEventListener('click', function() {
+                    document.getElementById('dialogoConfirmarPostulacion').close();
+                });
+
+                Array.from(document.getElementsByClassName('boton-cancelar')).forEach(element => {
+                    element.addEventListener('click', function(event) {
+                        event.preventDefault();
+
+                        document.getElementById('etiquetaNumeroCancelacion').innerHTML = element.dataset.numero;
+                        document.getElementById('etiquetaTituloCancelacion').innerHTML = element.dataset.titulo;
+                        document.getElementById('campoNumeroCancelacion').value = element.dataset.numero;
+                        document.getElementById('dialogoCancelarPostulacion').showModal();
+                    });
+                });
+
+                document.getElementById('botonCancelarCancelacion').addEventListener('click', function() {
+                    document.getElementById('dialogoCancelarPostulacion').close();
+                });
+
+                document.getElementById('criterio').focus();
+                document.getElementById('criterio').select();
+            </script>
+        </div>
+    </body>
+</html>

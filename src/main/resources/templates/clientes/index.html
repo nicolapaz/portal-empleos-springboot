@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+
+<head>
+    <title>BIOS Work - Clientes</title>
+</head>
+
+<body th:remove="tag">
+    <div class="texto-centro">
+        <h1>Clientes</h1>
+
+        <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+        <form id="formularioBusqueda">
+            <div>
+                <input type="search" name="criterio" th:value="${param.criterio}" id="criterio" placeholder="usuario, nombre, RUT"> <input type="submit" value="Buscar" class="boton-accion">
+            </div>
+        </form>
+
+        <p><a th:href="@{/clientes/agregar}" title="Agregar nuevo Cliente" class="boton-volver">+ Agregar cliente</a></p>
+
+        <table class="listado">
+            <tr>
+                <th>NOMBRE DE USUARIO</th>
+                <th>RUT</th>
+                <th>NOMBRE</th>
+                <th>ESTADO</th>
+                <th>SITIO WEB</th>
+            </tr>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.usuario}" class="texto-centro"></td>
+                <td th:text="${c.rut}" class="texto-centro"></td>
+                <td th:text="${c.nombre}" class="texto-centro"></td>
+                <td th:text="${c.activo ? 'Activo' : 'Inactivo'}" class="texto-centro"></td>
+                <td th:text="${!#strings.isEmpty(c.urlSitioWeb) ? c.urlSitioWeb : 'Aún no registró un sitio web.'}" class="texto-centro"></td>
+                <td>
+                    <a th:href="@{/clientes/{usuario}(usuario=${c.usuario})}" title="Ver Detalle"><i class="icono icono-ver"></i></a>&nbsp;&nbsp;
+                    <a th:href="@{/clientes/modificar(usuario=${c.usuario})}" title="Modificar"><i class="icono icono-modificar"></i></a>&nbsp;&nbsp;
+                    <a th:href="@{/clientes/eliminar(usuario=${c.usuario})}" title="Eliminar" class="boton-eliminar" th:data-usuario="${c.usuario}" th:data-nombre="${c.nombre}"><i class="icono icono-eliminar"></i></a>
+                </td>
+            </tr>
+        </table>
+
+        <p>Cantidad de clientes: <span th:text="${clientes.size()}"></span></p>
+
+        <dialog id="dialogoEliminar" class="texto-centro">
+            <p>¿Confirma que desea eliminar al cliente <strong id="etiquetaNombreEliminar"></strong><br />(Usuario: <span id="etiquetaUsuarioEliminar"></span>)?</p>
+
+            <form th:action="@{/clientes/eliminar}" method="post">
+                <input type="hidden" name="usuario" id="campoUsuarioEliminar" />
+
+                <div>
+                    <input type="button" value="Cancelar" id="botonCancelarEliminar" />&nbsp;&nbsp;&nbsp;<input
+                        type="submit" value="Eliminar" />
+                </div>
+            </form>
+        </dialog>
+
+        <script>
+            document.getElementById('formularioBusqueda').addEventListener('search', function () {
+                if (!document.getElementById('criterio').value) {
+                    window.location = '/clientes';
+                }
+            });
+
+            Array.from(document.getElementsByClassName('boton-eliminar')).forEach(element => {
+                element.addEventListener('click', function (event) {
+                    event.preventDefault();
+
+                    document.getElementById('etiquetaUsuarioEliminar').innerHTML = element.dataset.usuario;
+                    document.getElementById('etiquetaNombreEliminar').innerHTML = element.dataset.nombre;
+                    document.getElementById('campoUsuarioEliminar').value = element.dataset.usuario;
+                    document.getElementById('dialogoEliminar').showModal();
+                });
+            });
+
+            document.getElementById('botonCancelarEliminar').addEventListener('click', function () {
+                document.getElementById('dialogoEliminar').close();
+            });
+
+            document.getElementById('criterio').focus();
+            document.getElementById('criterio').select();
+        </script>
+    </div>
+</body>
+
+</html>

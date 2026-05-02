@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Sitio no encontrado</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <img src="/imagenes/logo3.png" alt="" style="width: 200px; height: auto;">
+            <h1>Página no encontrada</h1>
+ 
+            <h3>No se logró encontrar la página a la que deseas acceder.</h3>
+
+            <a th:href="@{/}" class="boton-volver">Volver</a>
+        </div>
+    </body>
+</html>

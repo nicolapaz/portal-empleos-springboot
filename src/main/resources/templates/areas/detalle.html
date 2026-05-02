@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Detalle de Area</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Detalle de Área</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${area}">
+                <h2 th:text="${area.nombre}"></h2>
+
+                <ul>
+                    <li><strong>Código</strong>: <span th:text="${area.codigo}"></span></li>
+                    <li><strong>Nombre</strong>: <span th:text="${area.nombre}"></span></li>
+                </ul>                
+            </th:block>
+            <a th:href="@{/areas}" class="boton-volver">Volver al listado de areas</a>
+        </div>
+    </body>
+</html>

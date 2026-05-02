@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Ingresar</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Ingresar</h1>
+ 
+            <p th:replace="~{fragmentos/parrafo-mensaje(clases = 'texto-centro')}"></p>
+ 
+            <p th:if="${param.error}" class="error">¡ERROR! Usuario y/o contraseña incorrecto(s).</p>
+ 
+            <form method="post">
+                <div>
+                    <label for="usuario">Nombre de Usuario</label>
+                    <input type="text" name="username" id="usuario" />
+                </div>
+                <div>
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" name="password" id="contrasena" />
+                </div>
+                <div>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <input type="submit" value="Ingresar" class="boton-accion"/>
+                </div>
+            </form>
+ 
+            <br />
+            <hr>
+            <p>¿Deseas postularte a una oferta laboral y aún no tienes cuenta? <a th:href="@{/miperfil/registrarpostulante}" class="boton-accion">Regístrate aquí</a></p>
+            
+            <br>
+            <p>Si deseas comenzar a publicar tus ofertas laborales, dirígete a <a th:href="@{/}" class="boton-accion">contacto</a></p>
+        </div>
+ 
+        <script>
+            document.getElementById('usuario').focus();
+            document.getElementById('usuario').select();
+        </script>
+    </body>
+</html>

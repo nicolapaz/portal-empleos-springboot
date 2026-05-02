@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Eliminar Consultor</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Eliminar Consultor</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${consultor}">
+                <p>¿Confirma que desea eliminar el consultor <strong th:text="${consultor.nombreCompleto}"></strong>?</p>
+
+                <form method="post">
+                    <div>
+                        <input type="submit" value="Eliminar" />
+                    </div>
+                </form>
+            </th:block>
+            <a th:href="@{/consultores}" class="boton-volver">Volver al listado de consultores</a>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Postulantes de la Oferta de Trabajo</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${ofertaTrabajo}">
+                <h2 th:text="${ofertaTrabajo.titulo}"></h2>
+
+            <div>
+                <table class="listado">
+                    <tr>
+                        <th>Postulante</th><th>Fecha de postulación</th><th></th>
+                    </tr>
+                    <tr th:each="p : ${ofertaTrabajo.postulaciones}">
+                        <td th:text="${p.postulante.nombreCompleto}" class="texto-centro"></td>
+                        <td th:text="${#temporals.format(p.fechaPostulacion, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td>
+                            <a th:href="@{/ofertastrabajo/{idOferta}/postulantes/{usuario}(idOferta=${ofertaTrabajo.id}, usuario=${p.postulante.usuario})}" title="Ver Perfil"><i class="icono icono-perfil"></i></a>
+                        </td>
+                    </tr>
+                </table>
+                </div>
+            </th:block>
+            <a th:href="@{/ofertastrabajo}" class="boton-volver">Volver al listado de ofertas de trabajo</a>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS WORK - Eliminar Mi Perfil</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Eliminar Mi Perfil</h1>
+ 
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+ 
+            <p>¿Confirmas que deseas eliminar tu perfil?</p>
+ 
+            <form method="post">
+                <div>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <input type="submit" value="Eliminar" />
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

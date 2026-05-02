@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Modificar Cliente</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Modificar Cliente</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${cliente}">
+                <div th:replace="~{fragmentos/formulario-cliente(textoBoton = 'Modificar', deshabilitarClave = true, foco = 'rut')}" />
+            </th:block>
+            <a th:href="@{/clientes}" class="boton-volver">Volver al listado de clientes</a>
+        </div>
+    </body>
+</html>

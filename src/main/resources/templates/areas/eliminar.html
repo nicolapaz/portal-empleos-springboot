@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Eliminar Area</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Eliminar Área</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${area}">
+                <p>¿Confirma que desea eliminar el área <strong th:text="${area.nombre}"></strong> (Código: <strong th:text="${area.codigo}"></strong>)?</p>
+
+                <form method="post">
+                    <div>
+                        <input type="submit" value="Eliminar" />
+                    </div>
+                </form>            
+            </th:block>
+            <a th:href="@{/areas}" class="boton-volver">Volver al listado de areas</a>
+        </div>
+    </body>
+</html>

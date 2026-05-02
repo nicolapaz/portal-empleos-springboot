@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Modificar Consultor</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Modificar Consultor</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${consultor}">
+                <div th:replace="~{fragmentos/formulario-consultor(textoBoton = 'Modificar', deshabilitarClave = true, foco = 'nombreCompleto')}" />
+            </th:block>
+            <a th:href="@{/consultores}" class="boton-volver">Volver al listado de consultores</a>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Inicio</title>
+    </head>
+    <body th:remove="tag">
+        <div class="seccion-bienvenida texto-centro">
+            <h1>Smart Employment Solutions To Grow Your Business</h1>
+
+            <h3 class="bienvenida-usuario" sec:authorize="isAuthenticated()">¡Bienvenido <span sec:authentication="name"></span>!</h3>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <div class="decoracion-linea-azul"></div>
+        </div>
+    </body>
+</html>

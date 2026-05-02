@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Perfil del postulante</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Perfil del postulante</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${postulante}">
+                <h2>Postulado a la oferta de trabajo n° <span th:text="${ofertaTrabajo.id}"></span>
+                <h3 th:text="${ofertaTrabajo.titulo}"></h3></h2>
+                
+                <img th:if="${postulante.tieneFotografia}" th:src="@{/fotografias-postulantes/{usuario}.png(usuario=${postulante.usuario})}" th:alt="${postulante.nombreCompleto}" class="fotografia-postulante" />
+                <img th:unless="${postulante.tieneFotografia}" th:src="@{/imagenes/sin-imagen.jpg}" alt="Imagen no Disponible" class="fotografia-postulante" />
+                <br><br>
+                <ul>
+                    <li><strong>Cédula</strong>: <span th:text="${postulante.cedula}"></span></li>
+                    <li><strong>Nombre completo</strong>: <span th:text="${postulante.nombreCompleto}"></span></li>
+                    <li><strong>Fecha de nacimiento</strong>: <span th:text="${#temporals.format(postulante.fechaNacimiento, 'dd/MM/yyyy')}"></span></li>
+                    <li><strong>Departamento</strong>: <span th:text="${postulante.departamento.descripcion}"></span></li>
+                    <br>
+                    <th:block th:if="${postulante.curriculum ne null and postulante.curriculum.length > 0}">
+                        <a th:href="@{/ofertastrabajo/{idOferta}/postulantes/{usuario}/curriculum/ver(idOferta=${ofertaTrabajo.id}, usuario=${postulante.usuario})}" target="_blank" class="boton-accion">Ver currículum</a>&nbsp;&nbsp;
+                        <a th:href="@{/ofertastrabajo/{idOferta}/postulantes/{usuario}/curriculum/descargar(idOferta=${ofertaTrabajo.id}, usuario=${postulante.usuario})}" class="boton-accion">Descargar currículum</a>
+                    </th:block>
+                    <p th:if="${postulante.curriculum eq null or postulante.curriculum.length eq 0}" class="mensaje-advertencia">
+                        Aún no cargó su currículum.
+                    </p>
+                </ul>
+            </th:block>
+            <a th:href="@{/ofertastrabajo/{idOferta}(idOferta=${ofertaTrabajo.id})}" class="boton-volver">Volver</a>
+        </div>
+    </body>
+</html>

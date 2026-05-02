@@ -1,0 +1,61 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="formulario-postulante(textoBoton)" th:with="deshabilitarClave = ${deshabilitarClave} ?: false, foco = ${foco} ?: 'usuario'">
+    <form method="post" enctype="multipart/form-data" th:object="${postulante}">
+        <div>
+            <label for="usuario">Nombre de usuario</label>
+            <input type="text" th:field="*{usuario}" th:readonly="${deshabilitarClave}" />
+            <p th:errors="*{usuario}" class="error"></p>
+        </div>
+        <div>
+            <label for="contrasena">Contraseña</label>
+            <input type="hidden" name="contrasenaFalsa" th:value="${contrasenaFalsa}" />
+            <input type="password" name="contrasena" id="contrasena" th:value="${contrasenaFalsa}" />
+            <p th:errors="*{contrasena}" class="error"></p>
+        </div>
+        <div>
+            <label for="repetirContrasena">Repetir contraseña</label>
+            <input type="password" name="repetirContrasena" id="repetirContrasena" th:value="${contrasenaFalsa}" />
+            <p th:errors="*{repetirContrasena}" class="error"></p>
+        </div>
+        <div>
+            <label for="cedula">Cedula</label>
+            <input type="text" th:field="*{cedula}" />
+            <p th:errors="*{cedula}" class="error"></p>
+        </div>
+        <div>
+            <label for="nombreCompleto">Nombre Completo</label>
+            <input type="text" th:field="*{nombreCompleto}" />
+            <p th:errors="*{nombreCompleto}" class="error"></p>
+        </div>
+        <div>
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input type="date" th:field="*{fechaNacimiento}" />
+            <p th:errors="*{fechaNacimiento}" class="error"></p>
+        </div>
+        <div>
+            <label for="departamento">Departamento</label>
+            <select th:field="*{departamento}">
+                <option value="">-- Seleccione un departamento --</option>
+                <option th:each="d : ${departamentos}" th:value="${d}" th:text="${d.descripcion}"></option>
+            </select>
+            <p th:errors="*{departamento}" class="error"></p>
+        </div>
+        <div>
+            <label for="fotografia">Fotografia</label>
+            <input type="file" name="fotografia" id="fotografia" accept="image/*" />
+        </div>
+        <div>
+            <label for="curriculum">Curriculum</label>
+            <input type="file" name="archivoCurriculum" id="curriculum" accept="application/pdf" />
+            <p th:errors="*{curriculum}" class="error"></p>
+        </div>
+        <div>
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="submit" th:value="${textoBoton}" class="boton-accion"/>
+        </div>
+    </form>
+
+    <script th:inline="javascript">
+        document.getElementById(/*[[${foco}]]*/'usuario').focus();
+        document.getElementById(/*[[${foco}]]*/'usuario').select();
+    </script>
+</div>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS WORK - Mi Perfil</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Mi Perfil</h1>
+ 
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+ 
+            <th:block th:if="${postulante}">
+                <img th:if="${postulante.tieneFotografia}" th:src="@{/fotografias-postulantes/{usuario}.png(usuario=${postulante.usuario})}" th:alt="${postulante.nombreCompleto}" class="fotografia-postulante" />
+                <img th:unless="${postulante.tieneFotografia}" th:src="@{/imagenes/sin-imagen.jpg}" alt="Imagen no Disponible" class="fotografia-postulante" />
+                
+                <div th:replace="~{fragmentos/formulario-postulante(textoBoton = 'Modificar', deshabilitarClave = true, foco = 'nombreCompleto')}" />
+            </th:block>
+ 
+            <br>
+ 
+            <p><a th:href="@{/miperfil/eliminar}" id="enlaceEliminar">Eliminar mi perfil...</a></p>
+ 
+            <dialog id="dialogoEliminar" class="texto-centro">
+                <p>¿Confirmas que deseas eliminar tu perfil?</p>
+ 
+                <form th:action="@{/miperfil/eliminar}" method="post">
+                    <div>
+                        <input type="button" value="Cancelar" id="botonCancelarEliminar" />&nbsp;&nbsp;&nbsp;<input type="submit" value="Eliminar" />
+                    </div>
+                </form>
+            </dialog>
+ 
+            <script>
+                document.getElementById('enlaceEliminar').addEventListener('click', function(event) {
+                    event.preventDefault();
+ 
+                    document.getElementById('dialogoEliminar').showModal();
+                });
+ 
+                document.getElementById('botonCancelarEliminar').addEventListener('click', function() {
+                    document.getElementById('dialogoEliminar').close();
+                });
+            </script>
+        </div>
+    </body>
+</html>

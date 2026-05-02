@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Detalle de Consultor</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Detalle de Consultor</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${consultor}">
+                <h2 th:text="${consultor.nombreCompleto}"></h2>
+
+                <ul>
+                    <li><strong>Nombre de usuario</strong>: <span th:text="${consultor.usuario}"></span></li>
+                    <li><strong>Nombre completo</strong>: <span th:text="${consultor.nombreCompleto}"></span></li>
+                </ul>
+            </th:block>
+            <a th:href="@{/consultores}" class="boton-volver">Volver al listado de consultores</a>
+        </div>
+    </body>
+</html>

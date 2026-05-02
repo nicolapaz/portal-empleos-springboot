@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Cancelar Postulacion</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Cancelar Postulación</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${ofertaTrabajo}">
+                <p>¿Confirmas que deseas cancelar tu postulación a la oferta de trabajo con número <strong th:text="${ofertaTrabajo.id}"></strong>?</p>
+
+                <p><span th:text="${ofertaTrabajo.titulo}"></span></p>
+
+                <form method="post">
+                    <div>
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <input type="submit" value="Cancelar" class="boton-accion"/>
+                    </div>
+                </form>
+            </th:block>
+            <a th:href="@{/postulaciones}" class="boton-volver">Volver al listado de ofertas de trabajo</a>
+        </div>
+    </body>
+</html>

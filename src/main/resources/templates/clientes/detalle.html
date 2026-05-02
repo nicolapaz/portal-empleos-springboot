@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/plantilla-maestra::html(~{::title}, ~{::body})}">
+    <head>
+        <title>BIOS Work - Detalle de Cliente</title>
+    </head>
+    <body th:remove="tag">
+        <div class="texto-centro">
+            <h1>Detalle de Cliente</h1>
+
+            <p th:replace="~{fragmentos/parrafo-mensaje}"></p>
+
+            <th:block th:if="${cliente}">
+                <h2 th:text="${cliente.nombre}"></h2>
+
+                <ul>
+                    <li><strong>Nombre de usuario</strong>: <span th:text="${cliente.usuario}"></span></li>
+                    <li><strong>RUT</strong>: <span th:text="${cliente.rut}"></span></li>
+                    <li><strong>Nombre</strong>: <span th:text="${cliente.nombre}"></span></li>
+                    <li><strong>Estado</strong>: <span th:text="${cliente.activo ? 'Activo' : 'Inactivo'}"></span></li>
+                    <li><strong>Sitio Web</strong>: <span th:text="${!#strings.isEmpty(cliente.urlSitioWeb) ? cliente.urlSitioWeb : 'Aún no registró un sitio web.'}"></span></li>
+                </ul>
+            </th:block>
+            <a th:href="@{/clientes}" class="boton-volver">Volver al listado de clientes</a>
+        </div>
+    </body>
+</html>
